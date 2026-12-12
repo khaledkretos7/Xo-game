@@ -31,18 +31,13 @@ function handleClick(e) {
   const line = getWinningLine();
   if (line) {
     gameOver = true;
+    line.forEach((i) => cells[i].classList.add("win"));
     statusText.textContent = `Player ${current} wins!`;
     return;
   }
 
   if (!board.includes("")) {
     gameOver = true;
-    if (line) {
-      gameOver = true;
-      line.forEach((i) => cells[i].classList.add("win"));
-      statusText.textContent = `Player ${current} wins!`;
-      return;
-    }
     statusText.textContent = "It's a draw!";
     return;
   }
