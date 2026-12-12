@@ -37,6 +37,12 @@ function handleClick(e) {
 
   if (!board.includes("")) {
     gameOver = true;
+    if (line) {
+      gameOver = true;
+      line.forEach((i) => cells[i].classList.add("win"));
+      statusText.textContent = `Player ${current} wins!`;
+      return;
+    }
     statusText.textContent = "It's a draw!";
     return;
   }
