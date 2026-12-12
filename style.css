@@ -22,3 +22,32 @@ h1 {
   font-size: 1.2rem;
   margin: 1rem 0;
 }
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 8px;
+  justify-content: center;
+}
+.cell {
+  background: #2d2d44;
+  border: none;
+  border-radius: 12px;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+.cell:hover {
+  background: #3b3b5c;
+  transform: scale(1.04);
+}
+.cell.x {
+  color: #ff6b6b;
+}
+.cell.o {
+  color: #4dd0e1;
+}
