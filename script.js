@@ -27,25 +27,32 @@ function handleClick(e) {
   board[i] = current;
   e.target.textContent = current;
   e.target.classList.add(current.toLowerCase());
+
   const line = getWinningLine();
   if (line) {
     gameOver = true;
     statusText.textContent = `Player ${current} wins!`;
     return;
   }
+
+  if (!board.includes("")) {
+    gameOver = true;
+    statusText.textContent = "It's a draw!";
+    return;
+  }
+
   current = current === "X" ? "O" : "X";
   statusText.textContent = `Player ${current}'s turn`;
 }
-
 function restart() {
   board = Array(9).fill("");
   current = "X";
+  gameOver = false;
   cells.forEach((c) => {
     c.textContent = "";
     c.className = "cell";
   });
   statusText.textContent = "Player X's turn";
 }
-
 cells.forEach((c) => c.addEventListener("click", handleClick));
 restartBtn.addEventListener("click", restart);
