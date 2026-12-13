@@ -43,14 +43,14 @@ function handleClick(e) {
   if (line) {
     gameOver = true;
     line.forEach((i) => cells[i].classList.add("win"));
-     addScore(current);
+    addScore(current);
     statusText.textContent = `Player ${current} wins!`;
     return;
   }
 
   if (!board.includes("")) {
     gameOver = true;
-        addScore("draw");
+    addScore("draw");
     statusText.textContent = "It's a draw!";
     return;
   }
@@ -70,3 +70,12 @@ function restart() {
 }
 cells.forEach((c) => c.addEventListener("click", handleClick));
 restartBtn.addEventListener("click", restart);
+const resetBtn = document.getElementById("reset");
+
+function resetScores() {
+  scores.X = scores.O = scores.draw = 0;
+  Object.keys(scores).forEach((k) => (scoreEls[k].textContent = 0));
+  restart();
+}
+
+resetBtn.addEventListener("click", resetScores);
