@@ -89,3 +89,26 @@ h1 {
 .cell.win {
   background: #2e7d32;
 }
+.scoreboard {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1rem 0;
+}
+.score {
+  background: #2d2d44;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  min-width: 80px;
+}
+.score span {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.score.x span {
+  color: #ff6b6b;
+}
+.score.o span {
+  color: #4dd0e1;
+}
